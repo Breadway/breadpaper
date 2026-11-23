@@ -1,4 +1,4 @@
-# breadpaper: bread event integration
+# paper: bread event integration
 
 breadpaper is a wallpaper setter: it works exactly the same with or
 without `breadd` running. When breadd *is* present, a successful
