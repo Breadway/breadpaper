@@ -1,3 +1,4 @@
+pub mod breadbug;
 mod config;
 mod current;
 mod library;
@@ -234,7 +235,7 @@ fn restore_one(output: &str, path: &Path) -> Result<()> {
 /// Honor `bread.command.paper.*` until killed. Subscribe reconnects with
 /// backoff if breadd is down or restarts; this never errors the caller.
 pub fn listen() -> Result<()> {
-    let client = BreadClient::connect(APP_ID);
+    let client = BreadClient::connect_without_bug_reporting(APP_ID);
     let _subscription = client.subscribe("bread.command.paper.**", handle_command);
     let _monitors = client.subscribe("bread.monitor.connected", |_| {
         if let Err(e) = apply_saved() {
@@ -242,7 +243,8 @@ pub fn listen() -> Result<()> {
         }
     });
     loop {
-        thread::park();
+        breadbug::tick();
+        thread::sleep(std::time::Duration::from_secs(1));
     }
 }
 
@@ -255,7 +257,7 @@ fn emit_changed(path: &Path, output: Option<&str>) {
     if let Some(name) = output {
         data["output"] = json!(name);
     }
-    BreadClient::connect(APP_ID).emit("bread.paper.changed", data);
+    BreadClient::connect_without_bug_reporting(APP_ID).emit("bread.paper.changed", data);
 }
 
 fn handle_command(event: BreadEvent) {
@@ -272,7 +274,7 @@ fn handle_command(event: BreadEvent) {
 }
 
 fn handle_set(data: &Value) {
-    let client = BreadClient::connect(APP_ID);
+    let client = BreadClient::connect_without_bug_reporting(APP_ID);
     let Some(path_str) = data.get("path").and_then(Value::as_str) else {
         client.emit(
             "bread.paper.set.failed",
@@ -310,7 +312,7 @@ fn handle_set(data: &Value) {
 }
 
 fn handle_library() {
-    let client = BreadClient::connect(APP_ID);
+    let client = BreadClient::connect_without_bug_reporting(APP_ID);
     match open_library() {
         Ok(()) => client.emit("bread.paper.library.done", json!({})),
         Err(e) => {
@@ -460,7 +462,7 @@ mod tests {
 
     #[test]
     fn subscribe_is_silent_without_breadd() {
-        let client = BreadClient::connect(APP_ID);
+        let client = BreadClient::connect_without_bug_reporting(APP_ID);
         let sub = client.subscribe("bread.command.paper.**", |_| {});
         drop(sub);
     }

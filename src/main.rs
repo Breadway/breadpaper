@@ -44,6 +44,11 @@ enum Command {
 }
 
 fn main() {
+    breadpaper::breadbug::enable(
+        "paper",
+        breadpaper::breadbug::normal_options(env!("CARGO_PKG_VERSION")),
+        "BREADPAPER_TEST_PANIC_AFTER_TICKS",
+    );
     let cli = Cli::parse();
 
     let result = match (cli.command, cli.path) {
