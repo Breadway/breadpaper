@@ -7,8 +7,8 @@ beta releases, etc). Don't improvise a different workflow. There is no
 `dev` or `beta` branch; that three-branch model was retired.
 
 ## Remotes
-- `origin`, Forgejo (`git.breadway.dev`, SSH), authoritative.
-- `github`, GitHub mirror. Push both when publishing.
+- `origin`: GitHub (`https://github.com/Breadway/breadpaper.git`), authoritative. Push and open PRs here.
+- `forgejo`: `git.breadway.dev`, a copy that is made from GitHub on a timer. Do not push or merge there.
 
 ## CI
 - `check.yml`: clippy + test, triggers on push to `feature/**`/`fix/**`.
