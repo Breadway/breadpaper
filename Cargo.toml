@@ -19,3 +19,8 @@ toml = "0.8"
 gtk4 = { version = "0.11", features = ["v4_12"] }
 bread-theme = { git = "https://git.breadway.dev/Breadway/bread-ecosystem", tag = "v0.8.0", features = ["gtk", "extract"] }
 bread-utils = { git = "https://git.breadway.dev/Breadway/bread-ecosystem", tag = "v0.8.2", features = ["bread-client", "gtk"] }
+
+[profile.release]
+# For the names and lines in crash reports. The workflows keep a copy for the
+# symbol store and strip what is shipped.
+debug = "line-tables-only"

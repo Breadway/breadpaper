@@ -43,6 +43,16 @@ jobs:
       - name: test
         run: cd src && bash ci/build.sh cargo test --release
 
+      - name: keep debug symbols
+        run: |
+          mkdir -p symbols
+          cp src/target/release/breadpaper symbols/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: breadpaper-dev-symbols
+          path: symbols/
+
       - name: stage artifacts
         run: |
           set -euo pipefail
